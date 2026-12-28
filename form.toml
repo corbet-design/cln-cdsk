@@ -1,0 +1,618 @@
+# What can be decided for keynotes. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "keynote"
+shape = "parts"
+about = "The design of a performance on a timeline: essence, staging, rhythm, composed references, and ordered parts."
+
+# --- Groups (from the telling to the fine detail) ---
+
+[[group]]
+id = "essence"
+about = "What makes this keynote immediately recognisable: character, signature, and what it never does."
+
+[[group]]
+id = "staging"
+about = "The structural choices: cast, runtime, speaker place, framing, visual channel, and advance mode."
+
+[[group]]
+id = "rhythm"
+about = "How transitions, prompting, and audience participation work across the whole keynote."
+
+[[group]]
+id = "references"
+about = "Which designs from neighbouring categories this keynote composes by default."
+
+[[group]]
+id = "part-timing"
+about = "When one part starts, how long it holds, and how it hands off to the next."
+
+[[group]]
+id = "part-stage"
+about = "What happens across framing, blocking, screen, intensity, cue sync, composed overrides, and trigger during one part."
+
+# --- Group 1: essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few adjectives that name how this performance feels on stage or screen, the strongest first."
+type = "list"
+identity = true
+check = "model"
+source = ["openai-prompting", "gemini-prompting"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one staging move, timing habit, or dramatic beat by which someone would recognise this keynote among a hundred."
+type = "text"
+identity = true
+check = "person"
+source = ["blocking-stage"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "What this keynote must never do on stage or screen, with the reason why (for example: read slides aloud, because slides carry only sparse visual anchors)."
+type = "list"
+identity = true
+check = "model"
+source = ["tedx-guide", "claude-prompting", "gemini-prompting"]
+
+# --- Group 2: staging ---
+
+[[field]]
+id = "cast"
+group = "staging"
+about = "How many speakers carry the performance and how they share the stage."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["tedx-guide"]
+values = [
+  { id = "solo", about = "one speaker carries the performance" },
+  { id = "dialogue", about = "two speakers or host and guest in conversation" },
+  { id = "ensemble", about = "multiple speakers handing the stage between parts" },
+  { id = "panel", about = "three or more speakers in moderated discussion" },
+]
+
+[[field]]
+id = "duration"
+group = "staging"
+about = "Target total runtime of the performance from opening to close."
+type = "number"
+unit = "minutes"
+min = 1
+identity = false
+check = "code"
+source = ["tedx-guide"]
+
+[[field]]
+id = "speaker-place"
+group = "staging"
+about = "Physical stage blocking when a speaker is visible (omit when framing is off-camera)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["tedx-guide", "blocking-stage", "psp-location"]
+values = [
+  { id = "open-stage", about = "speaker moves freely on stage without a barrier" },
+  { id = "anchored", about = "speaker stays at one marked spot with no lectern" },
+  { id = "seated", about = "speaker or guests seated on stage, as in a fireside chat or panel" },
+  { id = "lectern", about = "speaker stands behind a podium or desk" },
+]
+
+[[field]]
+id = "framing"
+group = "staging"
+about = "Whether and how the speaker is seen (live stage view, camera frame, inset, or off-camera)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["blocking-stage"]
+values = [
+  { id = "stage-view", about = "live room or wide stage view" },
+  { id = "on-camera", about = "speaker framed directly to camera without a stage room backdrop" },
+  { id = "picture-in-picture", about = "speaker framed in an inset beside full-bleed visuals" },
+  { id = "off-camera", about = "speaker is not seen; voice or visuals carry the stage" },
+]
+
+[[field]]
+id = "visual-channel"
+group = "staging"
+about = "Role the screen or deck plays alongside the speaker across the whole keynote."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["tedx-guide"]
+values = [
+  { id = "none", about = "no projected slides or screen visuals; stage and speech only" },
+  { id = "backdrop", about = "sparse images, single words, or figures supporting the speaker" },
+  { id = "co-lead", about = "slides and demos share the argument with the speaker" },
+  { id = "full-screen", about = "the screen is the primary stage (demo, film, or self-running sequence)" },
+]
+
+[[field]]
+id = "advance"
+group = "staging"
+about = "How the timeline advances from one part to the next (manual trigger vs timed auto-advance)."
+type = "choice"
+open = false
+identity = false
+check = "person"
+source = ["qlab-cues", "odf13", "reveal-auto"]
+values = [
+  { id = "cued", about = "every part waits for a manual trigger" },
+  { id = "timed", about = "parts advance automatically along the timeline" },
+  { id = "hybrid", about = "mix of manual and auto-advancing parts, set per part with handoff" },
+]
+
+# --- Group 3: rhythm ---
+
+[[field]]
+id = "turn-style"
+group = "rhythm"
+about = "How the keynote punctuates the move from one major part to the next."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["psp-transitions"]
+values = [
+  { id = "seamless", about = "direct flow with no marked break between parts" },
+  { id = "beat-pause", about = "deliberate silence or breath held before the next part opens" },
+  { id = "sting", about = "brief sound hit or blackout marking each act change" },
+  { id = "spoken-bridge", about = "speaker names the shift before entering the next part" },
+]
+
+[[field]]
+id = "prompting"
+group = "rhythm"
+about = "How the speaker is cued during delivery (stage confidence monitor, Ontime timerType view, reveal.js speaker view, or earpiece; slide-note content stays in cdsd)."
+type = "choice"
+open = true
+identity = false
+check = "person"
+source = ["presentation-api", "reveal-speaker", "odf13", "tedx-guide", "psp-delivery", "ontime-event"]
+values = [
+  { id = "none", about = "memorized or improvised; no on-stage text or time prompt" },
+  { id = "timer-only", about = "countdown or time-remaining cue only, no text" },
+  { id = "cue-card", about = "short beat cues and countdown timer only (extemporaneous key-word notes)" },
+  { id = "speaker-notes", about = "per-part presenter notes with next-beat preview" },
+  { id = "scripted", about = "word-for-word teleprompter or manuscript script" },
+  { id = "in-ear", about = "spoken cues or timing fed to an earpiece" },
+]
+
+[[field]]
+id = "audience-turn"
+group = "rhythm"
+about = "Whether and when the audience enters the performance."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["tedx-guide"]
+values = [
+  { id = "none", about = "uninterrupted performance from opening to close" },
+  { id = "qa-end", about = "scheduled questions after the closing beat" },
+  { id = "woven", about = "planned pauses during the talk for audience response or live prompts" },
+]
+
+# --- Group 4: references ---
+
+[[field]]
+id = "outline"
+group = "references"
+about = "Default structural outline from cdso that this keynote stages in time."
+type = "ref"
+category = "outline"
+identity = false
+check = "model"
+
+[[field]]
+id = "story"
+group = "references"
+about = "Default story entry from cdss that the keynote performs."
+type = "ref"
+category = "story"
+identity = false
+check = "model"
+
+[[field]]
+id = "deck"
+group = "references"
+about = "Default deck design from cdsd for slides shown during the keynote; omit when visual-channel is none."
+type = "ref"
+category = "deck"
+identity = false
+check = "model"
+source = ["tedx-guide"]
+
+[[field]]
+id = "motion"
+group = "references"
+about = "Default motion design from cdsm for reveals, builds, and transitions between beats."
+type = "ref"
+category = "motion"
+identity = false
+check = "model"
+
+[[field]]
+id = "sound"
+group = "references"
+about = "Default sound design (walk-in, stings, ambient beds) from cdsz."
+type = "ref"
+category = "sound"
+identity = false
+check = "model"
+source = ["prompt-book", "gemini-omni"]
+
+[[field]]
+id = "voice"
+group = "references"
+about = "Default speaking voice entry from cdsv when a named or synthetic voice carries the talk."
+type = "ref"
+category = "voice"
+identity = false
+check = "model"
+source = ["elevenlabs-tts"]
+
+[[field]]
+id = "tone"
+group = "references"
+about = "Default tone of spoken and on-screen words from cdst."
+type = "ref"
+category = "tone"
+identity = false
+check = "model"
+
+# --- Group 5: part-timing (each part in order is one segment or cue group on the timeline) ---
+
+[[part_field]]
+id = "role"
+group = "part-timing"
+about = "Stage or timeline segment type of this part in the show."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["tedx-guide"]
+values = [
+  { id = "walk-in", about = "pre-show atmosphere before the performance begins" },
+  { id = "opening", about = "opening hook, welcome, or framing on stage" },
+  { id = "segment", about = "main spoken or visual block" },
+  { id = "demo", about = "live or staged demonstration" },
+  { id = "film", about = "rolled video, stinger film, or recorded clip" },
+  { id = "interlude", about = "breather, music, or stage reset between blocks" },
+  { id = "reveal", about = "staged announcement or unveiling moment" },
+  { id = "qa", about = "audience questions or moderated exchange" },
+  { id = "close", about = "final takeaway and sign-off" },
+  { id = "walk-out", about = "post-close exit atmosphere" },
+]
+
+[[part_field]]
+id = "length"
+group = "part-timing"
+about = "Planned duration of this part in seconds (0 for an instantaneous cue; SMIL dur, ODF presentation:duration, Ontime event duration)."
+type = "number"
+unit = "seconds"
+min = 0
+identity = false
+check = "code"
+source = ["smil3", "odf13", "ontime-event"]
+
+[[part_field]]
+id = "pre-wait"
+group = "part-timing"
+about = "Hold or silence after this part is triggered before its main action starts (QLab Pre Wait, SMIL begin offset)."
+type = "number"
+unit = "seconds"
+min = 0
+identity = false
+check = "code"
+source = ["qlab-cues", "qlab-inspector", "smil3"]
+
+[[part_field]]
+id = "post-wait"
+group = "part-timing"
+about = "Seconds from when this part's main action (length) begins after pre-wait until the next part fires (QLab Post Wait; used with handoff = auto-continue, 0 starts together; update if a sublevel changes length)."
+type = "number"
+unit = "seconds"
+min = 0
+identity = false
+check = "code"
+source = ["qlab-cues", "qlab-inspector"]
+
+[[part_field]]
+id = "handoff"
+group = "part-timing"
+about = "How this part passes control to the next part (QLab Continue Mode, Ontime endAction); omit on the final part."
+type = "choice"
+open = false
+identity = false
+check = "person"
+source = ["qlab-cues", "smil3", "reveal-auto", "ontime-event"]
+values = [
+  { id = "wait-cue", about = "holds at the end until the speaker or operator triggers the next part" },
+  { id = "auto-follow", about = "starts the next part as soon as this part completes" },
+  { id = "auto-continue", about = "starts the next part post-wait seconds after this part's main action begins (0 starts together)" },
+]
+
+# --- Group 6: part-stage ---
+
+[[part_field]]
+id = "screen"
+group = "part-stage"
+about = "What the screen or display shows during this part (whether the speaker is seen lives only in framing and part-framing)."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["tedx-guide"]
+values = [
+  { id = "off", about = "screen dark or blank" },
+  { id = "slides", about = "deck slides or backdrop visuals shown" },
+  { id = "demo", about = "live software, terminal, or camera-fed demonstration on screen" },
+  { id = "film", about = "rolled video or recorded clip" },
+]
+
+[[part_field]]
+id = "part-speaker-place"
+group = "part-stage"
+about = "Physical blocking override for this part when a speaker is visible, if different from the keynote default."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["blocking-stage", "psp-location"]
+values = [
+  { id = "open-stage", about = "speaker moves freely on stage without a barrier" },
+  { id = "anchored", about = "speaker stays at one marked spot with no lectern" },
+  { id = "seated", about = "speaker or guests seated on stage" },
+  { id = "lectern", about = "speaker stands behind a podium or desk" },
+]
+
+[[part_field]]
+id = "part-framing"
+group = "part-stage"
+about = "Speaker visibility and framing override for this part, when different from the keynote default."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["blocking-stage"]
+values = [
+  { id = "stage-view", about = "live room or wide stage view" },
+  { id = "on-camera", about = "speaker framed directly to camera without a stage room backdrop" },
+  { id = "picture-in-picture", about = "speaker framed in an inset beside full-bleed visuals" },
+  { id = "off-camera", about = "speaker is not seen during this part" },
+]
+
+[[part_field]]
+id = "intensity"
+group = "part-stage"
+about = "Dynamic pace and emotional weight of this part relative to the rest of the performance."
+type = "choice"
+open = true
+identity = false
+check = "person"
+source = ["niebuhr-charisma"]
+values = [
+  { id = "still", about = "quiet, unhurried, room to breathe" },
+  { id = "steady", about = "measured, conversational forward motion" },
+  { id = "rising", about = "building tension or speed toward a turn" },
+  { id = "peak", about = "sharpest contrast, reveal, or dramatic hit" },
+  { id = "falling", about = "releasing tension or slowing pace after a peak" },
+]
+
+[[part_field]]
+id = "cue-sync"
+group = "part-stage"
+about = "How stage, sound, and screen cues coordinate inside this part (within-slide step builds stay in cdsd)."
+type = "choice"
+open = false
+identity = false
+check = "person"
+source = ["smil3", "qlab-groups"]
+values = [
+  { id = "parallel", about = "all cues in this part fire together on one trigger" },
+  { id = "stepped", about = "speaker advances coordinated cues inside this part step by step" },
+  { id = "timed", about = "cues fire at fixed offsets along this part's timeline" },
+]
+
+[[part_field]]
+id = "part-deck"
+group = "part-stage"
+about = "Deck design override for this part, when different from the keynote default."
+type = "ref"
+category = "deck"
+identity = false
+check = "model"
+
+[[part_field]]
+id = "part-story"
+group = "part-stage"
+about = "Story entry touched or told in this part, when different from the keynote default."
+type = "ref"
+category = "story"
+identity = false
+check = "model"
+
+[[part_field]]
+id = "part-motion"
+group = "part-stage"
+about = "Motion design override for this part (such as a rolled film or dramatic reveal), when different from the keynote default."
+type = "ref"
+category = "motion"
+identity = false
+check = "model"
+
+[[part_field]]
+id = "part-sound"
+group = "part-stage"
+about = "Sound cue or bed from cdsz for this part (walk-in, sting, ambient bed, transition hit)."
+type = "ref"
+category = "sound"
+identity = false
+check = "model"
+source = ["prompt-book", "gemini-omni"]
+
+[[part_field]]
+id = "part-voice"
+group = "part-stage"
+about = "Voice entry from cdsv speaking in this part, when different from the keynote default."
+type = "ref"
+category = "voice"
+identity = false
+check = "model"
+source = ["elevenlabs-tts"]
+
+[[part_field]]
+id = "part-tone"
+group = "part-stage"
+about = "Tone entry from cdst for this part (such as a comic interlude or candid Q&A), when different from the keynote default."
+type = "ref"
+category = "tone"
+identity = false
+check = "model"
+
+[[part_field]]
+id = "trigger"
+group = "part-stage"
+about = "Spoken cue word, physical action, or clock event that fires this part (Prompt Book cue line; empty on simple sequential advance)."
+type = "text"
+identity = false
+check = "person"
+source = ["prompt-book"]
+
+# --- Sources ---
+
+[[source]]
+id = "smil3"
+title = "Synchronized Multimedia Integration Language (SMIL 3.0) — Timing and Synchronization"
+url = "https://www.w3.org/TR/SMIL3/smil-timing.html"
+about = "seq, par, and excl timing containers, begin offsets, and active duration"
+
+[[source]]
+id = "presentation-api"
+title = "Presentation API (W3C)"
+url = "https://www.w3.org/TR/presentation-api/"
+about = "separation of controlling user agent and audience presentation display"
+
+[[source]]
+id = "odf13"
+title = "OpenDocument Format v1.3 Part 3: OpenDocument Schema"
+url = "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part3-schema/OpenDocument-v1.3-os-part3-schema.html"
+about = "presentation:duration on a single page, presentation:force-manual, presentation:transition-on-click, and presentation:notes"
+
+[[source]]
+id = "prompt-book"
+title = "Theatrecrafts — The Prompt Book"
+url = "https://theatrecrafts.com/pages/home/topics/stage-management/the-prompt-book/"
+about = "script-and-cue layout, standby and go calling, SD sound cues, and cue triggers"
+
+[[source]]
+id = "tedx-guide"
+title = "TEDx Organizer Guide — Prepare speakers and program"
+url = "https://www.ted.com/tedx/organizer-guide/prepare-speakers-and-program"
+about = "talk duration discipline, slide restraint, no-lectern staging, interludes, Q&A rule, and time-out cueing"
+
+[[source]]
+id = "qlab-cues"
+title = "QLab 5 Documentation — Cue Sequences"
+url = "https://qlab.app/docs/v5/fundamentals/cue-sequences/"
+about = "pre-wait, post-wait, auto-continue, auto-follow, and manual go triggers"
+
+[[source]]
+id = "qlab-inspector"
+title = "QLab 5 Documentation — The Inspector"
+url = "https://qlab.app/docs/v5/fundamentals/inspector/"
+about = "Pre Wait before cue duration starts and Post Wait beginning simultaneously with cue duration"
+
+[[source]]
+id = "qlab-groups"
+title = "QLab 5 Documentation — Group Cues"
+url = "https://qlab.app/docs/v5/fundamentals/group-cues/"
+about = "timeline (simultaneous with pre-waits) and playlist (sequential) cue groups"
+
+[[source]]
+id = "reveal-speaker"
+title = "reveal.js — Speaker View"
+url = "https://revealjs.com/speaker-view/"
+about = "separate speaker window with notes, next-slide preview, and elapsed timer"
+
+[[source]]
+id = "reveal-auto"
+title = "reveal.js — Auto-Slide"
+url = "https://revealjs.com/auto-slide/"
+about = "timed progression with per-slide and per-fragment duration overrides"
+
+[[source]]
+id = "niebuhr-charisma"
+title = "Niebuhr et al. — Charisma in business speeches (Speech Prosody 2016)"
+url = "https://www.isca-archive.org/speechprosody_2016/niebuhr16b_speechprosody.html"
+about = "rhythm, emphatic accentuation, and section-dependent delivery shifts separating keynotes of similar format"
+
+[[source]]
+id = "blocking-stage"
+title = "Blocking (stage) — Wikipedia"
+url = "https://en.wikipedia.org/wiki/Blocking_(stage)"
+about = "arrangement of performers on stage and stage pictures shaping scene meaning"
+
+[[source]]
+id = "ontime-event"
+title = "Ontime Documentation — Event Data"
+url = "https://docs.getontime.no/api/data/event-data/"
+about = "rundown event duration, endAction (none, load-next, play-next), and timerType"
+
+[[source]]
+id = "psp-transitions"
+title = "Public Speaking Project 8.4 — Connecting Your Main Points"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.04%3A_Connecting_Your_Main_Points"
+about = "spoken signposts, transitional statements, and non-verbal transitions such as pauses and stage movement"
+
+[[source]]
+id = "psp-delivery"
+title = "Public Speaking Project 12.2 — Methods of Delivery"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/12%3A_Delivering_Your_Speech/12.02%3A_Methods_of_Delivery"
+about = "manuscript/teleprompter, memorized, extemporaneous key-word notes, and impromptu delivery"
+
+[[source]]
+id = "psp-location"
+title = "Public Speaking Project 12.5 — Mastering the Location"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/12%3A_Delivering_Your_Speech/12.05%3A_Mastering_the_Location"
+about = "lectern vs open stage visibility, eye contact, and multimedia clicker rehearsal"
+
+[[source]]
+id = "claude-prompting"
+title = "Anthropic — Claude Prompting Best Practices"
+url = "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+about = "positive framing over bare prohibitions, motivation/why behind constraints, and 3-5 diverse examples"
+
+[[source]]
+id = "openai-prompting"
+title = "OpenAI — Prompt Engineering Guide (2026-12-26)"
+url = "https://developers.openai.com/api/docs/guides/prompt-engineering"
+about = "clear role, tone, goals, explicit instructions, and illustrative examples"
+
+[[source]]
+id = "gemini-prompting"
+title = "Google AI Studio — Prompt Design Strategies"
+url = "https://aistudio.google.com/docs/prompting-strategies"
+about = "explicit positive/negative constraints, persona, context placement, and few-shot examples"
+
+[[source]]
+id = "gemini-omni"
+title = "Google AI Studio — Gemini Omni 1.2 Flash Video Generation"
+url = "https://aistudio.google.com/docs/omni"
+about = "natural-language prompts with scene description, camera movement, lighting, mood, and native audio cues"
+
+[[source]]
+id = "elevenlabs-tts"
+title = "ElevenLabs — Text-to-Speech Best Practices"
+url = "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices"
+about = "voice selection and narrative/delivery context without altering spoken words"
