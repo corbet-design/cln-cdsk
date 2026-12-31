@@ -1,0 +1,69 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[keynote]
+cast = "solo"
+speaker-place = "open-stage"
+framing = "stage-view"
+visual-channel = "backdrop"
+advance = "hybrid"
+turn-style = "beat-pause"
+prompting = "cue-card"
+audience-turn = "none"
+
+# What keynotes want of other categories, instead of what is usual there.
+
+# The slides stand behind somebody who speaks: few words, and the speaker says the rest.
+[deck]
+delivery = "performed"
+polarity = "dark"
+title-role = "cue"
+alignment = "by-kind"
+margin-y = 6
+accent-use = "focal-only"
+slide-focus = "strict"
+min-body-size = 2.5
+title-to-body = 1.8
+whitespace = 35
+max-lines = 5
+words-per-line = 6
+max-text-run = 2
+chrome = ["slide-number"]
+bare-kinds = ["cover", "statement", "end"]
+slide-kinds = ["cover", "statement", "image", "chart", "end"]
+list-style = "plain"
+stepping = "fixed-steps"
+
+[outline]
+aim = "inform"
+unit = "seconds"
+
+[story]
+grounding = "factual"
+arc = "problem-transformation"
+opening = "inside-action"
+chronology = "linear"
+focalization = "external"
+narrator = "outside"
+ending = "resolved"
+
+[voice]
+pace = 145
+pauses = "measured"
+effort = "projected"
+delivery-mode = "presentation"
+mood = "calm"
+
+[sound]
+kind = "stinger"
+attack = "gentle"
+release = "ring-out"
+space = "hall"
+dynamics = "controlled"
+
+[motion]
+move-duration = [180, 280]
+stillness = "dominant"
+stagger = 120
+cut-rhythm = "varied"
+audio-sync = "speech-paced"

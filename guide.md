@@ -7,7 +7,7 @@ A keynote is **the design of a performance on a timeline**: what happens on stag
 `cdsk` composes neighbouring categories by reference and copies none of them:
 
 - **Belongs here:** the performance's `essence`, cast, runtime, speaker visibility and framing, physical blocking, visual channel, advance mode, turn punctuation, prompting, audience turns, and the ordered parts (`[[part]]`) with each part's role, timing (`length`, `pre-wait`, `post-wait`, `handoff`), screen state, intensity, cue sync, trigger, and per-part overrides.
-- **Does not belong here:** structural order without stage timing (`cdso`, outlines); plot and characters (`cdss`, stories); slide layout and text density (`cdsd`, decks); shared visual base (`cdsl`, looks); wording (`cdst`, tone); animation curves (`cdsm`, motion); sound and music (`cdsz`, sound); speaking voices (`cdsv`, voices); one specific talk's topic or generated files or live capture.
+- **Does not belong here:** structural order without stage timing (`cdso`, outlines); plot and characters (`cdss`, stories); slide layout and text density (`cdsd`, decks); shared visual base (`cdsl`, looks); wording (`cdst`, tone); animation curves (`cdsm`, motion); sound and music (`cdsz`, sound); speaking voices (`cdsv`, voices); one specific talk's topic or generated files (`cgsk`) or live capture (`cst`).
 
 ## 2. Where to start
 
@@ -134,5 +134,5 @@ This form adopts its core concepts and terms from:
 **Where it departs and why:**
 
 - Uses `length` (seconds) on `[[part_field]]` beside whole-show `duration` (minutes) instead of Ontime's single millisecond `duration` on an event, so whole vs part fields stay distinct in `example.toml`'s flat `shows` list.
-- Leaves out Ontime runtime clock/warning fields (`timeWarning`, `timeDanger`, `skip`), QLab OSC/MIDI routing, and slide element builds (`cdsd.stepping`) because those belong to live show callers, generators, live capture, or `cdsd`.
+- Leaves out Ontime runtime clock/warning fields (`timeWarning`, `timeDanger`, `skip`), QLab OSC/MIDI routing, and slide element builds (`cdsd.stepping`) because those belong to live show callers, generators (`cgsk`), live capture (`cst`), or `cdsd`.
 - Separates `framing` (the one place that says whether and how the speaker is seen) from physical `speaker-place` and `screen`, so recorded, streamed, blackout, and multi-setting keynotes combine without overlapping fields.
